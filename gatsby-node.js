@@ -11,7 +11,6 @@ exports.createPages = async ({ graphql, actions }) => {
       {
         allMarkdownRemark(
           sort: { frontmatter: {date: DESC} }
-          limit: 1000
         ) {
           edges {
             node {

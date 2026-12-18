@@ -1,12 +1,11 @@
 import React from "react"
 import Navigation from "./navigation/navigation"
-import { Link } from "gatsby"
 
 import { rhythm } from "../utils/typography"
 import Footer from "./footer/footer"
 
 interface Props {
-  children?: any
+  children?: React.ReactNode
 }
 
 const Layout = ({ children }: Props) => {
