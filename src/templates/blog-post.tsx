@@ -10,14 +10,28 @@ import GitHubButton from "react-github-btn"
 
 interface Props {
   data: {
-    markdownRemark: any
-    site: {
-      siteMetadata: {
+    markdownRemark: {
+      html: string
+      excerpt: string
+      frontmatter: {
         title: string
+        date: string
+        description: string | null
+        type: string
+        link: string | null
+        projectIcons: ProjectIcon[] | null
       }
     }
   }
-  pageContext: any
+  pageContext: {
+    previous: Neighbor | null
+    next: Neighbor | null
+  }
+}
+
+interface Neighbor {
+  fields: { slug: string }
+  frontmatter: { title: string; type: string }
 }
 
 interface ProjectIcon {
@@ -27,10 +41,9 @@ interface ProjectIcon {
 
 const BlogPostTemplate = ({ data, pageContext }: Props) => {
   const post = data.markdownRemark
-  const siteTitle = data.site.siteMetadata.title
   const { previous, next } = pageContext
-  const projectIcons = post.frontmatter.projectIcons as ProjectIcon[]
-  const sourceLink = post.frontmatter.link as string
+  const projectIcons = post.frontmatter.projectIcons
+  const sourceLink = post.frontmatter.link
 
   return (
     <Layout>
@@ -129,11 +142,6 @@ export default BlogPostTemplate
 
 export const pageQuery = graphql`
   query BlogPostBySlug($slug: String!) {
-    site {
-      siteMetadata {
-        title
-      }
-    }
     markdownRemark(fields: { slug: { eq: $slug } }) {
       id
       excerpt(pruneLength: 160)

@@ -8,24 +8,32 @@ import { rhythm } from "../utils/typography"
 
 interface Props {
   data: {
-    allMarkdownRemark: any
-    site: {
-      siteMetadata: {
-        title: string
-      }
+    allMarkdownRemark: {
+      edges: {
+        node: {
+          excerpt: string
+          fields: { slug: string }
+          frontmatter: {
+            title: string | null
+            icon: string | null
+            type: string | null
+            date: string | null
+            description: string | null
+          }
+        }
+      }[]
     }
   }
 }
 
 const BlogIndex = ({ data }: Props) => {
-  const siteTitle = data.site.siteMetadata.title
   const posts = data.allMarkdownRemark.edges
 
   return (
     <Layout>
       <SEO title="Home" lang="en" />
       <Bio />
-      {posts.map(({ node }: any) => {
+      {posts.map(({ node }) => {
         const title = node.frontmatter.title || node.fields.slug
         const icon = node.frontmatter.icon
         const articleType = node.frontmatter.type
@@ -56,11 +64,7 @@ const BlogIndex = ({ data }: Props) => {
               </small>
             </header>
             <section>
-              <p
-                dangerouslySetInnerHTML={{
-                  __html: node.frontmatter.description || node.excerpt,
-                }}
-              />
+              <p>{node.frontmatter.description || node.excerpt}</p>
             </section>
           </article>
         )
@@ -73,11 +77,6 @@ export default BlogIndex
 
 export const pageQuery = graphql`
   query {
-    site {
-      siteMetadata {
-        title
-      }
-    }
     allMarkdownRemark(
       sort: { frontmatter: {date: DESC} }
       filter: { frontmatter: { template: { ne: "page" } } }

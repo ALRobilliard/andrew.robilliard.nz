@@ -3,20 +3,58 @@ on:
   push:
     branches:
       - master
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
-  release:
+  build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v1
-      - name: Configure AWS Credentials
-        uses: aws-actions/configure-aws-credentials@v1
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          aws-region: ap-southeast-2
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Check types and test
+        run: npm run type-check && npm test
       - name: Build static site
-        run: npm install && npm run-script build
-      - name: Remove existing files from S3 bucked
-        run: aws s3 rm s3://andrewrobilliard.com/ --recursive --exclude "CNAME" --exclude "keybase.txt"
-      - name: Deploy static site to S3 bucket
-        run: aws s3 cp ./public/ s3://andrewrobilliard.com --recursive
+        run: npm run build
+      - name: Save site artifact
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: site
+          path: public/
+          if-no-files-found: error
+          include-hidden-files: true
+  release:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    concurrency:
+      group: site-deployment
+      cancel-in-progress: false
+    steps:
+      - name: Download site artifact
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: site
+          path: public/
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@cabfdba3510de1431bac9dba27511d97497fc100 # v5
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ap-southeast-2
+      - name: Upload static site
+        run: aws s3 sync ./public/ s3://andrewrobilliard.com/ --exclude "CNAME" --exclude "keybase.txt"
+      - name: Remove obsolete files
+        run: aws s3 sync ./public/ s3://andrewrobilliard.com/ --delete --exclude "CNAME" --exclude "keybase.txt"

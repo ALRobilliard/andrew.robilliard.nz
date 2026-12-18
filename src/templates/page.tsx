@@ -1,25 +1,25 @@
 import React from "react"
 import { graphql } from "gatsby"
-import { rhythm, scale } from "../utils/typography"
+import { rhythm } from "../utils/typography"
 import Layout from "../components/layout"
 import SEO from "../components/seo"
 import BioSml from "../components/bio-sml"
 
 interface Props {
   data: {
-    markdownRemark: any
-    site: {
-      siteMetadata: {
+    markdownRemark: {
+      html: string
+      excerpt: string
+      frontmatter: {
         title: string
+        description: string | null
       }
     }
   }
-  pageContext: any
 }
 
-const PageTemplate = ({ data, pageContext }: Props) => {
+const PageTemplate = ({ data }: Props) => {
   const page = data.markdownRemark
-  const siteTitle = data.site.siteMetadata.title
 
   return (
     <Layout>
@@ -54,11 +54,6 @@ export default PageTemplate
 
 export const pageQuery = graphql`
   query PageBySlug($slug: String!) {
-    site {
-      siteMetadata {
-        title
-      }
-    }
     markdownRemark(fields: { slug: { eq: $slug } }) {
       id
       excerpt(pruneLength: 160)
