@@ -1,0 +1,67 @@
+---
+import { icon } from "@fortawesome/fontawesome-svg-core"
+import {
+  faBluesky,
+  faDev,
+  faGithub,
+  faLinkedin,
+} from "@fortawesome/free-brands-svg-icons"
+import "./footer/footer.css"
+
+const links = [
+  {
+    href: "https://github.com/ALRobilliard",
+    title: "ALRobilliard on Github",
+    label: "alrobilliard",
+    svg: faGithub,
+  },
+  {
+    href: "https://bsky.app/profile/andrewrobilliard.com",
+    title: "andrewrobilliard.com on Bluesky",
+    label: "@andrewrobilliard.com",
+    svg: faBluesky,
+  },
+  {
+    href: "https://www.linkedin.com/in/andrew-robilliard/",
+    title: "Andrew Robilliard on LinkedIn",
+    label: "andrew-robilliard",
+    svg: faLinkedin,
+  },
+  {
+    href: "https://dev.to/alrobilliard",
+    title: "alrobilliard on Dev.to",
+    label: "alrobilliard",
+    svg: faDev,
+  },
+]
+---
+
+<footer class="custom-footer">
+  <div class="container footer-container">
+    <div class="links">
+      <ul>
+        {
+          links.map(({ href, title, label, svg }) => (
+            <li>
+              <a
+                href={href}
+                title={title}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <span set:html={icon(svg).html.join("")} /> {label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div class="message">
+      <p>
+        A personal blog by Andrew Robilliard where he collects his thoughts and
+        learnings on Microsoft Dynamics 365, PowerApps, Common Data Service,
+        Azure, ASP.NET Core or what ever else he's into.
+      </p>
+    </div>
+  </div>
+</footer>

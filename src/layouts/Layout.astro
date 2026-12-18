@@ -1,0 +1,49 @@
+---
+import "@fontsource/merriweather/400.css"
+import "@fontsource/merriweather/400-italic.css"
+import "@fontsource/merriweather/700.css"
+import "@fontsource/merriweather/700-italic.css"
+import "@fontsource/merriweather/900.css"
+import "@fontsource/merriweather/900-italic.css"
+import "@fontsource/montserrat/700.css"
+import "@fontsource/montserrat/900.css"
+import "@fontsource/lobster/400.css"
+import "../styles/typography.css"
+import "../styles/global.css"
+import Navigation from "../components/Navigation.astro"
+import Footer from "../components/Footer.astro"
+
+interface Props {
+  title: string
+  description?: string
+}
+
+const {
+  title,
+  description = "Andrew Robilliard is a software developer living in Wellington, New Zealand.",
+} = Astro.props
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} | Andrew Robilliard</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="bluesky:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#663399" />
+  </head>
+  <body>
+    <Navigation />
+    <div class="site-content"><main><slot /></main></div>
+    <Footer />
+  </body>
+</html>

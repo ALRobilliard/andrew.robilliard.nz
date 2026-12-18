@@ -1,0 +1,11 @@
+{
+  "name": "Andrew Robilliard's Portfolio Site",
+  "short_name": "Andrew Robilliard Portfolio",
+  "start_url": "/",
+  "background_color": "#ffffff",
+  "theme_color": "#663399",
+  "display": "minimal-ui",
+  "icons": [
+    { "src": "/icon.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
