@@ -16,9 +16,9 @@ untrusted Markdown without adding an appropriate sanitization policy.
 
 ## Deployment
 
-Pushes to `master` build and deploy to S3 using GitHub OIDC and the
+Pushes to `main` build and deploy to S3 using GitHub OIDC and the
 `AWS_ROLE_ARN` repository variable. The role must trust this repository's
-`master` branch and have access to the site bucket. The workflow uploads new
+`main` branch and have access to the site bucket. The workflow uploads new
 files before deleting obsolete ones, retaining `CNAME` and `keybase.txt`.
 Deployment is not atomic; readers can see a mix of versions during upload.
 
