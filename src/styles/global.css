@@ -1,4 +1,138 @@
-@import "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.8.2/devicon.min.css";
+@import "devicon/devicon.min.css";
+
+.site-content,
+.footer-container {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 63rem;
+}
+
+.site-content {
+  padding: 2.625rem 1.3125rem;
+}
+
+.footer-container {
+  padding: 1.75rem 1.3125rem;
+}
+
+.custom-footer svg {
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+}
+
+.nav-spacer {
+  height: 122px;
+}
+
+.brand-short {
+  display: none;
+}
+
+.bio,
+.bio-small {
+  display: flex;
+  margin-bottom: 4.375rem;
+}
+
+#bio-text {
+  width: 60%;
+}
+
+#profile {
+  width: 40%;
+  position: relative;
+}
+
+#bio-picture {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 214px;
+  height: 200px;
+  transform: translate(-50%, -50%);
+}
+
+#bio-picture img {
+  display: block;
+  width: 200px;
+  height: 200px;
+  margin: 0;
+  border-radius: 50%;
+  box-shadow:
+    0 4px 8px 0 rgba(0, 0, 0, 0.2),
+    0 6px 20px 0 rgba(0, 0, 0, 0.19);
+}
+
+.bio-small img {
+  width: 50px;
+  height: 50px;
+  min-width: 50px;
+  margin: 0 0.875rem 0 0;
+  border-radius: 50%;
+}
+
+.bio-small p {
+  margin: auto;
+}
+
+.post-list-title {
+  margin-bottom: 0.4375rem;
+}
+
+.post-list-title a {
+  color: var(--textTitle);
+}
+
+.post-type {
+  color: #ff4f00;
+}
+
+.page-title {
+  margin-top: 1.75rem;
+}
+
+.post-title {
+  margin-bottom: 0;
+}
+
+.post-date {
+  font-size: 0.83255rem;
+  line-height: 1.75rem;
+  margin-bottom: 1.75rem;
+}
+
+.project-icons i {
+  font-size: 3.5rem;
+  margin-right: 1rem;
+}
+
+.project-icons hr,
+.article-divider {
+  margin-bottom: 1.75rem;
+}
+
+.source-link {
+  margin-bottom: 0.5rem;
+}
+
+.markdown img {
+  max-width: 100%;
+  height: auto;
+}
+
+.markdown pre {
+  overflow-x: auto;
+  padding: 1rem;
+}
+
+.post-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  list-style: none;
+  padding: 0;
+}
 
 body {
   --bg: #f0f0f0;
@@ -41,7 +175,9 @@ article ul {
 
 article h2 {
   padding-bottom: 0.75rem;
-  box-shadow: inset 0 -0.175em #f0f0f0, inset 0 -0.2em rgba(0, 0, 0, 0.4);
+  box-shadow:
+    inset 0 -0.175em #f0f0f0,
+    inset 0 -0.2em rgba(0, 0, 0, 0.4);
 }
 
 mark {
@@ -52,6 +188,16 @@ mark {
 @media screen and (max-width: 530px) {
   #bio-picture {
     display: none;
+  }
+
+  @media screen and (max-width: 459px) {
+    .brand-full {
+      display: none;
+    }
+
+    .brand-short {
+      display: inline;
+    }
   }
 
   #bio-text {

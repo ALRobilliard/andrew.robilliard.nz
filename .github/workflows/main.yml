@@ -18,20 +18,22 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
-          node-version: "22"
+          node-version: "24"
           cache: npm
       - name: Install dependencies
         run: npm ci
-      - name: Check types and test
-        run: npm run type-check && npm test
+      - name: Check types
+        run: npm run type-check
       - name: Build static site
         run: npm run build
+      - name: Test generated site
+        run: npm test
       - name: Save site artifact
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: site
-          path: public/
+          path: dist/
           if-no-files-found: error
           include-hidden-files: true
   release:
@@ -48,13 +50,13 @@ jobs:
         uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
         with:
           name: site
-          path: public/
+          path: dist/
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@cabfdba3510de1431bac9dba27511d97497fc100 # v5
         with:
           role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
           aws-region: ap-southeast-2
       - name: Upload static site
-        run: aws s3 sync ./public/ s3://andrewrobilliard.com/ --exclude "CNAME" --exclude "keybase.txt"
+        run: aws s3 sync ./dist/ s3://andrewrobilliard.com/ --exclude "CNAME" --exclude "keybase.txt"
       - name: Remove obsolete files
-        run: aws s3 sync ./public/ s3://andrewrobilliard.com/ --delete --exclude "CNAME" --exclude "keybase.txt"
+        run: aws s3 sync ./dist/ s3://andrewrobilliard.com/ --delete --exclude "CNAME" --exclude "keybase.txt"

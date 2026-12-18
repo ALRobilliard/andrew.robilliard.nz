@@ -1,0 +1,33 @@
+---
+import { getCollection } from "astro:content"
+import Layout from "../layouts/Layout.astro"
+import Bio from "../components/Bio.astro"
+import { excerpt, formatDate, sortedPosts } from "../utils/content"
+
+const posts = sortedPosts(await getCollection("posts"))
+---
+
+<Layout title="Home">
+  <Bio />
+  {
+    posts.map((post) => (
+      <article>
+        <header>
+          <h3 class="post-list-title">
+            <a href={`/${post.id}/`}>
+              {post.data.icon ? `${post.data.icon} ` : ""}
+              {post.data.title}
+            </a>
+          </h3>
+          <small>
+            {formatDate(post.data.date)}
+            <span class="post-type"> // {post.data.type}</span>
+          </small>
+        </header>
+        <section>
+          <p>{post.data.description || excerpt(post.body)}</p>
+        </section>
+      </article>
+    ))
+  }
+</Layout>

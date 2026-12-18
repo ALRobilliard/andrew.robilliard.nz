@@ -3,16 +3,22 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 ![Continuous Deployment](https://github.com/ALRobilliard/andrewrobilliard.com/workflows/Continuous%20Deployment/badge.svg)
 
-My portfolio website. Built using Gatsby, React, and TypeScript. Deployed to AWS.
+My portfolio website. Built using Astro, Markdown, and TypeScript. Deployed to AWS.
 
 ## Development
 
-Use Node.js 22, then run `npm ci`, `npm run type-check`, `npm test`, and
-`npm run build`. Pull requests run these checks in GitHub Actions.
+Use Node.js 24, then run `npm ci`, `npm run type-check`,
+`npm run build`, and `npm test`. The tests check the generated site in `dist/`.
+Use `npm run develop` for local development and `npm run serve` to preview a
+production build. Pull requests run the checks in GitHub Actions.
 
-Markdown in `content/` is trusted, reviewed repository content: Gatsby renders
+Markdown in `content/` is trusted, reviewed repository content: Astro renders
 its HTML directly, including any raw HTML in the source. Do not ingest
 untrusted Markdown without adding an appropriate sanitization policy.
+Content in `content/pages/` is published at the corresponding root path;
+content in `content/posts/` retains its directory path (for example,
+`blog/example/index.md` becomes `/blog/example/`). Static assets are in
+`static/`, and Astro writes its build to `dist/`.
 
 ## Deployment
 
@@ -23,9 +29,10 @@ files before deleting obsolete ones, retaining `CNAME` and `keybase.txt`.
 Deployment is not atomic; readers can see a mix of versions during upload.
 
 Universal Analytics has been removed. No analytics replacement is configured.
-The Gatsby dependency tree still has npm audit advisories for which compatible
-fixes are not all available. Review `npm audit` regularly and avoid processing
-untrusted content or exposing the Gatsby development server publicly.
+Review `npm audit` regularly and avoid processing untrusted content or exposing
+the development server publicly. Astro currently includes moderate advisories
+through its SVG optimization dependencies; no compatible upstream fix is
+available yet.
 
 ## Author
 

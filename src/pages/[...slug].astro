@@ -1,0 +1,91 @@
+---
+import { getCollection, render } from "astro:content"
+import Layout from "../layouts/Layout.astro"
+import BioSmall from "../components/BioSmall.astro"
+import { excerpt, formatDate } from "../utils/content"
+import { postPaths } from "../utils/routes.mjs"
+
+export async function getStaticPaths() {
+  const pages = await getCollection("pages")
+  const posts = await getCollection("posts")
+  return [
+    ...pages.map((entry) => ({ params: { slug: entry.id }, props: { entry } })),
+    ...postPaths(posts),
+  ]
+}
+
+const { entry } = Astro.props
+const { Content } = await render(entry)
+const description = entry.data.description || excerpt(entry.body, 160)
+const isPost = entry.collection === "posts"
+const previous = "previous" in Astro.props ? Astro.props.previous : undefined
+const next = "next" in Astro.props ? Astro.props.next : undefined
+---
+
+<Layout title={entry.data.title} description={description}>
+  <article>
+    <header>
+      <h1 class:list={["page-title", { "post-title": isPost }]}>
+        {entry.data.title}
+      </h1>
+      {isPost && <p class="post-date">{formatDate(entry.data.date, true)}</p>}
+      {
+        isPost &&
+          entry.data.projectIcons &&
+          entry.data.projectIcons.length > 0 && (
+            <div class="project-icons">
+              {entry.data.projectIcons.map((projectIcon) => (
+                <i class={projectIcon.cssClass} aria-label={projectIcon.name} />
+              ))}
+              <hr />
+            </div>
+          )
+      }
+    </header>
+    {
+      isPost && entry.data.link && (
+        <div class="source-link">
+          <a
+            class="github-button"
+            href={entry.data.link}
+            data-size="large"
+            data-show-count="true"
+          >
+            Source
+          </a>
+          <script
+            is:inline
+            async
+            defer
+            src="https://buttons.github.io/buttons.js"
+          />
+        </div>
+      )
+    }
+    <section class="markdown"><Content /></section>
+    <hr class="article-divider" />
+    <footer><BioSmall /></footer>
+  </article>
+  {
+    isPost && (
+      <nav aria-label="Post navigation">
+        <ul class="post-navigation">
+          <li>
+            {previous && previous.data.type === entry.data.type && (
+              <a href={`/${previous.id}/`} rel="prev">
+                ← {previous.data.title}
+              </a>
+            )}
+          </li>
+          <li>
+            {next && next.data.type === entry.data.type && (
+              <a href={`/${next.id}/`} rel="next">
+                {next.data.title} →
+              </a>
+            )}
+          </li>
+        </ul>
+      </nav>
+    )
+  }
+</Layout>
