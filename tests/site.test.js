@@ -51,8 +51,9 @@ test("preserves homepage ordering, project details, Markdown and navigation", as
   assert.ok(newest >= 0 && newest < project && project < oldest)
   assert.match(home, /November 17, 2020/)
   const page = await read("about-me/index.html")
-  assert.match(page, /<mark>Dynamics 365 \(CE\)<\/mark>/)
-  assert.doesNotMatch(page, /content="[^"]*&lt;mark&gt;/)
+  assert.match(page, /<a href="https:\/\/walkerscott\.co\/">Walkerscott<\/a>/)
+  assert.match(page, /<meta name="description" content="[^"]*Walkerscott/)
+  assert.doesNotMatch(page, /<meta name="description" content="[^"]*&lt;a/)
   const post = await read("blog/deploying-dotnet-core-to-heroku/index.html")
   assert.match(post, /<pre/)
   assert.match(post, /dev-to-uploads\.s3\.amazonaws\.com/)
@@ -64,6 +65,18 @@ test("preserves homepage ordering, project details, Markdown and navigation", as
   assert.match(projectPage, /View source/)
   assert.doesNotMatch(projectPage, /buttons\.github\.io/)
   assert.match(projectPage, /devicon-docker-plain-wordmark/)
+})
+
+test("publishes the updated bio and profile photo", async () => {
+  const home = await read("index.html")
+  const about = await read("about-me/index.html")
+  const post = await read("blog/sponging/index.html")
+  assert.match(home, /technical lead at Walkerscott/)
+  assert.match(about, /mentoring team members/)
+  for (const html of [home, post]) {
+    assert.match(html, /\/_astro\/japan_profile\.[^"]+\.webp/)
+    assert.match(html, /alt="Andrew Robilliard"/)
+  }
 })
 
 test("publishes the manifest, favicon and robots policy", async () => {
