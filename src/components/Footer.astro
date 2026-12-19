@@ -11,7 +11,7 @@ import "./footer/footer.css"
 const links = [
   {
     href: "https://github.com/ALRobilliard",
-    title: "ALRobilliard on Github",
+    title: "ALRobilliard on GitHub",
     label: "alrobilliard",
     svg: faGithub,
   },
@@ -46,6 +46,7 @@ const links = [
               <a
                 href={href}
                 title={title}
+                aria-label={`${label} (${title})`}
                 rel="noopener noreferrer"
                 target="_blank"
               >
@@ -58,9 +59,8 @@ const links = [
     </div>
     <div class="message">
       <p>
-        A personal blog by Andrew Robilliard where he collects his thoughts and
-        learnings on Microsoft Dynamics 365, PowerApps, Common Data Service,
-        Azure, ASP.NET Core or what ever else he's into.
+        Notes on software development, the Microsoft ecosystem, and whatever
+        else I'm learning along the way.
       </p>
     </div>
   </div>

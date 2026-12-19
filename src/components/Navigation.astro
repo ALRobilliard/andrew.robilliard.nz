@@ -2,28 +2,73 @@
 import "./navigation/navigation.css"
 ---
 
-<div class="navbar-fixed">
+<header class="site-header">
   <nav class="nav-wrapper" aria-label="Main navigation">
-    <div class="container">
-      <a class="brand-logo" href="/">
-        <span class="brand-full">Andrew Robilliard</span>
-        <span class="brand-short">AR</span>
-      </a>
-      <ul class="nav-links">
-        <li><a class="nav-link" href="/about-me/">About Me</a></li>
-        <li><a class="nav-link" href="/contact/">Contact</a></li>
-      </ul>
-    </div>
+    <a class="brand-logo" href="/"
+      >Andrew Robilliard<span aria-hidden="true">.</span></a
+    >
+    <ul class="nav-links">
+      <li>
+        <a
+          class="nav-link"
+          href="/about-me/"
+          aria-current={Astro.url.pathname === "/about-me/"
+            ? "page"
+            : undefined}>About Me</a
+        >
+      </li>
+      <li>
+        <a
+          class="nav-link"
+          href="/contact/"
+          aria-current={Astro.url.pathname === "/contact/" ? "page" : undefined}
+          >Contact</a
+        >
+      </li>
+      <li>
+        <button class="theme-toggle" type="button" aria-pressed="false" hidden>
+          Dark mode
+        </button>
+      </li>
+    </ul>
   </nav>
-</div>
-<div class="nav-spacer"></div>
+</header>
 
 <script>
-  const navbar = document.querySelector(".navbar-fixed")
-  const updateNavigation = () => {
-    navbar?.classList.toggle("navbar-scroll", window.scrollY > 1)
-    navbar?.classList.toggle("bottom-shadow", window.scrollY > 1)
+  const button = document.querySelector<HTMLButtonElement>(".theme-toggle")
+  const root = document.documentElement
+  const systemTheme = window.matchMedia("(prefers-color-scheme: dark)")
+
+  if (button) {
+    const updateButton = () => {
+      const dark = root.dataset.theme
+        ? root.dataset.theme === "dark"
+        : systemTheme.matches
+      button.setAttribute("aria-pressed", String(dark))
+    }
+
+    updateButton()
+    button.hidden = false
+    button.addEventListener("click", () => {
+      const theme =
+        button.getAttribute("aria-pressed") === "true" ? "light" : "dark"
+      root.dataset.theme = theme
+      updateButton()
+      try {
+        localStorage.setItem("theme", theme)
+      } catch (error) {
+        console.warn("Unable to save the theme preference.", error)
+      }
+    })
+    systemTheme.addEventListener("change", updateButton)
+    window.addEventListener("storage", (event) => {
+      if (event.key !== "theme" && event.key !== null) return
+      if (event.newValue === "light" || event.newValue === "dark") {
+        root.dataset.theme = event.newValue
+      } else {
+        delete root.dataset.theme
+      }
+      updateButton()
+    })
   }
-  updateNavigation()
-  window.addEventListener("scroll", updateNavigation, { passive: true })
 </script>

@@ -1,34 +1,34 @@
 ---
 import { Image } from "astro:assets"
-import profile from "../../content/assets/profile-pic.jpg"
+import profile from "../../content/assets/japan_profile.jpg"
 ---
 
-<div class="bio">
-  <div id="bio-text">
-    <h1>Hey, I'm Andrew 👋</h1>
+<section class="bio" aria-labelledby="intro-title">
+  <div class="bio-copy">
+    <p class="eyebrow">Technical lead · Wellington, New Zealand</p>
+    <h1 id="intro-title">Hey, I'm Andrew.</h1>
     <p>
-      I'm Andrew Robilliard, a software developer working primarily within the
-      Microsoft ecosystem.
+      I'm Andrew Robilliard, a technical lead at Walkerscott, helping teams
+      solve business problems with technology.
     </p>
     <p>
-      These days, my time is filled with <mark>Microsoft Dataverse</mark> and the
-      <mark>Microsoft Power Platform</mark>. I frequently write code using <mark
-        >C#</mark
-      >, <mark>JavaScript/TypeScript</mark>, and <mark>SQL</mark>.
+      I specialise in Microsoft Dynamics 365 CE and Power Platform, combining
+      technical delivery with team leadership, mentoring, and integration.
     </p>
     <p>
-      Sometimes, I tweet about my thoughts, my side-projects, or anything else
-      that's on my mind.{" "}
+      I share thoughts and side projects on{" "}
       <a
         href="https://bsky.app/profile/andrewrobilliard.com"
         target="_blank"
-        rel="noopener noreferrer">Maybe you should follow me on Bluesky?</a
-      >
+        rel="noopener noreferrer">Bluesky</a
+      >.
     </p>
   </div>
-  <div id="profile">
-    <div id="bio-picture">
-      <Image src={profile} alt="Andrew Robilliard" width={200} height={200} />
-    </div>
-  </div>
-</div>
+  <Image
+    class="bio-image"
+    src={profile}
+    alt="Andrew Robilliard"
+    width={500}
+    height={500}
+  />
+</section>

@@ -3,11 +3,8 @@ import "@fontsource/merriweather/400.css"
 import "@fontsource/merriweather/400-italic.css"
 import "@fontsource/merriweather/700.css"
 import "@fontsource/merriweather/700-italic.css"
-import "@fontsource/merriweather/900.css"
-import "@fontsource/merriweather/900-italic.css"
 import "@fontsource/montserrat/700.css"
 import "@fontsource/montserrat/900.css"
-import "@fontsource/lobster/400.css"
 import "../styles/typography.css"
 import "../styles/global.css"
 import Navigation from "../components/Navigation.astro"
@@ -29,6 +26,16 @@ const {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      try {
+        const theme = localStorage.getItem("theme")
+        if (theme === "light" || theme === "dark") {
+          document.documentElement.dataset.theme = theme
+        }
+      } catch (error) {
+        console.warn("Unable to read the saved theme preference.", error)
+      }
+    </script>
     <title>{title} | Andrew Robilliard</title>
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
@@ -39,11 +46,12 @@ const {
     <meta name="twitter:description" content={description} />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <meta name="theme-color" content="#663399" />
+    <meta name="theme-color" content="#142b3b" />
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <Navigation />
-    <div class="site-content"><main><slot /></main></div>
+    <div class="site-content"><main id="main-content"><slot /></main></div>
     <Footer />
   </body>
 </html>

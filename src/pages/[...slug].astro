@@ -23,7 +23,7 @@ const next = "next" in Astro.props ? Astro.props.next : undefined
 ---
 
 <Layout title={entry.data.title} description={description}>
-  <article>
+  <article class="content-article">
     <header>
       <h1 class:list={["page-title", { "post-title": isPost }]}>
         {entry.data.title}
@@ -33,11 +33,14 @@ const next = "next" in Astro.props ? Astro.props.next : undefined
         isPost &&
           entry.data.projectIcons &&
           entry.data.projectIcons.length > 0 && (
-            <div class="project-icons">
+            <div class="project-icons" aria-label="Project technologies">
               {entry.data.projectIcons.map((projectIcon) => (
-                <i class={projectIcon.cssClass} aria-label={projectIcon.name} />
+                <i
+                  class={projectIcon.cssClass}
+                  role="img"
+                  aria-label={projectIcon.name}
+                />
               ))}
-              <hr />
             </div>
           )
       }
@@ -45,20 +48,7 @@ const next = "next" in Astro.props ? Astro.props.next : undefined
     {
       isPost && entry.data.link && (
         <div class="source-link">
-          <a
-            class="github-button"
-            href={entry.data.link}
-            data-size="large"
-            data-show-count="true"
-          >
-            Source
-          </a>
-          <script
-            is:inline
-            async
-            defer
-            src="https://buttons.github.io/buttons.js"
-          />
+          <a href={entry.data.link}>View source ↗</a>
         </div>
       )
     }

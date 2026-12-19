@@ -12,6 +12,9 @@ Use Node.js 24, then run `npm ci`, `npm run type-check`,
 Use `npm run develop` for local development and `npm run serve` to preview a
 production build. Pull requests run the checks in GitHub Actions.
 
+The site follows the system light/dark setting until the visitor uses the
+dark mode toggle; their choice is then stored in the browser.
+
 Markdown in `content/` is trusted, reviewed repository content: Astro renders
 its HTML directly, including any raw HTML in the source. Do not ingest
 untrusted Markdown without adding an appropriate sanitization policy.
