@@ -35,7 +35,8 @@
   padding: 0;
 }
 
-.nav-link {
+.nav-link,
+.theme-toggle {
   color: var(--navy);
   font-family: var(--sans);
   font-size: 0.75rem;
@@ -43,8 +44,21 @@
   text-decoration: none;
 }
 
+.theme-toggle {
+  border: 1px solid var(--line);
+  border-radius: 0.25rem;
+  background: transparent;
+  cursor: pointer;
+  padding: 0.35rem 0.6rem;
+}
+
+.theme-toggle[hidden] {
+  display: none;
+}
+
 .nav-link:hover,
-.nav-link[aria-current="page"] {
+.nav-link[aria-current="page"],
+.theme-toggle:hover {
   color: var(--link);
   text-decoration: underline;
 }

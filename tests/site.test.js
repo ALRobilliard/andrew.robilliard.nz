@@ -79,6 +79,17 @@ test("publishes the updated bio and profile photo", async () => {
   }
 })
 
+test("provides an accessible theme toggle on all page types", async () => {
+  for (const route of ["index.html", "blog/sponging/index.html", "404.html"]) {
+    const html = await read(route)
+    assert.match(
+      html,
+      /class="theme-toggle"[^>]*aria-pressed="false"[^>]*hidden/
+    )
+    assert.match(html, /localStorage\.getItem\("theme"\)/)
+  }
+})
+
 test("publishes the manifest, favicon and robots policy", async () => {
   const manifest = JSON.parse(await read("manifest.webmanifest"))
   assert.equal(manifest.icons[0].src, "/icon.png")

@@ -10,7 +10,43 @@
   --paper: #fcfaf6;
   --surface: #f3eee6;
   --line: #d7d9d4;
+  --mark-bg: #fae4d6;
+  --button-bg: #142b3b;
+  --button-text: #fff;
   --sans: "Montserrat", sans-serif;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --navy: #eff3f2;
+  --orange: #ffb280;
+  --link: #ffb280;
+  --text: #e5eaeb;
+  --muted: #b5c5ce;
+  --paper: #10232f;
+  --surface: #243d4a;
+  --line: #526671;
+  --mark-bg: #69412d;
+  --button-bg: #ffb280;
+  --button-text: #10232f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --navy: #eff3f2;
+    --orange: #ffb280;
+    --link: #ffb280;
+    --text: #e5eaeb;
+    --muted: #b5c5ce;
+    --paper: #10232f;
+    --surface: #243d4a;
+    --line: #526671;
+    --mark-bg: #69412d;
+    --button-bg: #ffb280;
+    --button-text: #10232f;
+  }
 }
 
 body {
@@ -35,6 +71,7 @@ body {
   z-index: 101;
   padding: 0.5rem 1rem;
   background: white;
+  color: #142b3b;
   transform: translateY(-200%);
 }
 
@@ -175,8 +212,8 @@ body {
 .source-link a {
   display: inline-block;
   padding: 0.5rem 1rem;
-  background: var(--navy);
-  color: white;
+  background: var(--button-bg);
+  color: var(--button-text);
   font-family: var(--sans);
   font-size: 0.8rem;
   font-weight: 700;

@@ -25,6 +25,50 @@ import "./navigation/navigation.css"
           >Contact</a
         >
       </li>
+      <li>
+        <button class="theme-toggle" type="button" aria-pressed="false" hidden>
+          Dark mode
+        </button>
+      </li>
     </ul>
   </nav>
 </header>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>(".theme-toggle")
+  const root = document.documentElement
+  const systemTheme = window.matchMedia("(prefers-color-scheme: dark)")
+
+  if (button) {
+    const updateButton = () => {
+      const dark = root.dataset.theme
+        ? root.dataset.theme === "dark"
+        : systemTheme.matches
+      button.setAttribute("aria-pressed", String(dark))
+    }
+
+    updateButton()
+    button.hidden = false
+    button.addEventListener("click", () => {
+      const theme =
+        button.getAttribute("aria-pressed") === "true" ? "light" : "dark"
+      root.dataset.theme = theme
+      updateButton()
+      try {
+        localStorage.setItem("theme", theme)
+      } catch (error) {
+        console.warn("Unable to save the theme preference.", error)
+      }
+    })
+    systemTheme.addEventListener("change", updateButton)
+    window.addEventListener("storage", (event) => {
+      if (event.key !== "theme" && event.key !== null) return
+      if (event.newValue === "light" || event.newValue === "dark") {
+        root.dataset.theme = event.newValue
+      } else {
+        delete root.dataset.theme
+      }
+      updateButton()
+    })
+  }
+</script>
