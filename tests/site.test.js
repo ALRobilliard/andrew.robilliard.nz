@@ -42,6 +42,9 @@ test("builds every existing content route, the home page and 404", async () => {
 
 test("preserves homepage ordering, project details, Markdown and navigation", async () => {
   const home = await read("index.html")
+  assert.match(home, /href="#main-content">Skip to content<\/a>/)
+  assert.match(home, /<h2>Writing &amp; projects<\/h2>/)
+  assert.match(home, /<time datetime="/)
   const newest = home.indexOf("/blog/sharepoint-documents-in-d365ce/")
   const project = home.indexOf("/projects/split-wallet/")
   const oldest = home.indexOf("/blog/about-me/")
@@ -58,6 +61,8 @@ test("preserves homepage ordering, project details, Markdown and navigation", as
   assert.doesNotMatch(sponging, /rel="next"/)
   const projectPage = await read("projects/split-wallet/index.html")
   assert.match(projectPage, /https:\/\/github\.com\/ALRobilliard\/Split/)
+  assert.match(projectPage, /View source/)
+  assert.doesNotMatch(projectPage, /buttons\.github\.io/)
   assert.match(projectPage, /devicon-docker-plain-wordmark/)
 })
 

@@ -1,81 +1,51 @@
 .custom-footer {
-  background-color: var(--altBg);
+  background: var(--navy-deep);
+  color: #e9ecea;
 }
 
-.custom-footer .container {
-  position: relative;
-  color: #eeeeee;
+.footer-container {
   display: flex;
-  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-block: 3rem;
 }
 
-.custom-footer .links {
-  position: relative;
-  width: 50%;
-  display: inline-block;
+.custom-footer .links,
+.custom-footer .message {
+  flex: 1;
 }
 
 .custom-footer .message {
-  position: relative;
-  width: 50%;
-  display: inline-block;
-  font-size: 0.9rem;
-  font-weight: lighter;
+  max-width: 32rem;
+  font-size: 0.875rem;
 }
 
-.custom-footer .message p {
-  margin-bottom: 0;
-}
-
-.custom-footer a {
-  color: #eeeeee
+.custom-footer .message p,
+.custom-footer ul {
+  margin: 0;
 }
 
 .custom-footer ul {
-  margin-bottom: 0;
   list-style: none;
-  margin-left: 0;
+  padding: 0;
 }
 
-.custom-footer ul li {
-  margin-bottom: 0.2rem;
+.custom-footer li + li {
+  margin-top: 0.5rem;
 }
 
-.custom-footer ul li:last-of-type {
-  margin-bottom: 0;
+.custom-footer a {
+  color: #fff;
 }
 
-.divider {
-  height: 2px;
-  width: 100%;
-  background-color: #2978a0;
-  border-radius: 0.5rem;
-  position: relative;
-  margin-top:3rem;
+.custom-footer svg {
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
 }
 
-.divider span {
-  position: absolute;
-  left: 50%;
-  top: -14px;
-  color: #2978a0;
-}
-
-@media screen and (max-width: 460px) {
-  .custom-footer {
-    line-height: 61px;
-  }
-  .custom-footer .links {
-    margin: 0 auto;
-    width: 100%;
-    height: 50%;
-    left: 0;
-    position: relative;
-  }
-  .custom-footer .message {
-    margin-top: 1rem;
-    position: relative;
-    line-height: 1.5;
-    width: 100%;
+@media (max-width: 600px) {
+  .footer-container {
+    flex-direction: column;
   }
 }
